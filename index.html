@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="韩语学习网站 - 四十音、拼读规则、旅行用语、敬语文化一站式入门">
+    <meta name="theme-color" content="#5b6cff">
+    <title>한국어 学堂 · 韩语学习</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-logo">한</span>
+                <div class="brand-text">
+                    <h1>한국어 学堂</h1>
+                    <p>从零开始的韩语入门</p>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="#hangeul" class="nav-link active" data-target="hangeul">四十音</a>
+                <a href="#rules" class="nav-link" data-target="rules">拼读规则</a>
+                <a href="#travel" class="nav-link" data-target="travel">旅行用语</a>
+                <a href="#culture" class="nav-link" data-target="culture">敬语文化</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="main-content">
+
+        <!-- Hero 区 -->
+        <section class="hero">
+            <div class="hero-text">
+                <h2>안녕하세요! <span class="hero-sub">你好，欢迎来到韩语学堂</span></h2>
+                <p>点击韩文字符即可听发音，从字母到旅行实用对话，循序渐进掌握韩语。</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" data-jump="hangeul">开始学习四十音</button>
+                    <button class="btn-ghost" data-jump="travel">查看旅行用语</button>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-row">
+                    <span class="hero-syllable" data-speak="안녕하세요">안녕하세요</span>
+                    <span class="hero-cn">您好</span>
+                </div>
+                <div class="hero-card-row">
+                    <span class="hero-syllable" data-speak="감사합니다">감사합니다</span>
+                    <span class="hero-cn">谢谢</span>
+                </div>
+                <div class="hero-card-row">
+                    <span class="hero-syllable" data-speak="사랑해요">사랑해요</span>
+                    <span class="hero-cn">我爱你</span>
+                </div>
+                <p class="hero-tip">💡 点击右侧韩文，听听它的发音吧</p>
+            </div>
+        </section>
+
+        <!-- 四十音模块 -->
+        <section id="hangeul" class="panel active">
+            <div class="panel-header">
+                <h2>한글 40음 · 韩语四十音</h2>
+                <p>韩语字母（한글）共 40 个：21 个元音 + 19 个辅音。点击任意字符即可听发音。</p>
+            </div>
+
+            <!-- 子分类切换 -->
+            <div class="sub-tabs" id="hangeulTabs">
+                <button class="sub-tab active" data-sub="basic-vowel">基本元音 (10)</button>
+                <button class="sub-tab" data-sub="compound-vowel">复合元音 (11)</button>
+                <button class="sub-tab" data-sub="basic-consonant">基本辅音 (14)</button>
+                <button class="sub-tab" data-sub="double-consonant">双辅音 (5)</button>
+            </div>
+
+            <div class="hangeul-grid" id="hangeulGrid"></div>
+
+            <div class="info-box">
+                <strong>📌 学习提示：</strong>
+                建议先掌握 10 个基本元音，再学辅音；元音永远写在辅音的右边或下方，单独出现时前面要补上不发音的「ㅇ」。
+            </div>
+        </section>
+
+        <!-- 拼读规则模块 -->
+        <section id="rules" class="panel">
+            <div class="panel-header">
+                <h2>발음 규칙 · 拼读规则</h2>
+                <p>韩语是拼音文字，掌握组合方式与音变规则后即可"见字能读"。</p>
+            </div>
+
+            <!-- 互动拼读示范 -->
+            <div class="spelling-section">
+                <div class="spelling-section-header">
+                    <h3>🎯 互动拼读示范</h3>
+                    <p>输入或选择任意一个韩文字，下方会自动拆解为「初声 → 中声 → 收音」并分步示范发音，跟着读就能掌握拼读方法。</p>
+                </div>
+                <div id="spellingDemo"></div>
+            </div>
+
+            <div class="rules-divider">
+                <span>📚 系统拼读规则</span>
+            </div>
+
+            <div class="rules-container" id="rulesContainer"></div>
+        </section>
+
+        <!-- 旅行用语模块 -->
+        <section id="travel" class="panel">
+            <div class="panel-header">
+                <h2>여행 회화 · 旅行常用语</h2>
+                <p>覆盖问候、机场、餐厅、购物、住宿、问路、紧急情况等场景，点击韩文听发音。</p>
+            </div>
+
+            <div class="sub-tabs" id="travelTabs"></div>
+
+            <div class="phrase-list" id="phraseList"></div>
+        </section>
+
+        <!-- 文化模块 -->
+        <section id="culture" class="panel">
+            <div class="panel-header">
+                <h2>존댓말 & 문화 · 敬语与语言文化</h2>
+                <p>了解韩语独特的"语阶"系统与背后的文化逻辑，让你的表达更得体。</p>
+            </div>
+
+            <div class="culture-container" id="cultureContainer"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 한국어 学堂 · 用心学韩语，点亮你的语言之路</p>
+        <p class="footer-tip">本站发音由浏览器 Web Speech API 提供，建议使用最新版 Chrome / Edge / Safari 体验</p>
+    </footer>
+
+    <!-- 浮动音频提示 -->
+    <div class="audio-toast" id="audioToast">🔊 发音中…</div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
